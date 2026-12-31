@@ -1,0 +1,7 @@
+# Sources for the TB522FU device repository.
+# SoC layer pinned to the SM8750 common repository commit used by the Xiaomi Pad 8 Pro (piano) reference.
+[[source]]
+kind = "soc"
+name = "sm8750"
+git = "https://github.com/IssacL04/UniXNU-sm8750-common.git"
+commit = "feaa135df4763e3c19a155402e6b17b124a12e13"

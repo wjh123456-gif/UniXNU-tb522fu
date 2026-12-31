@@ -1,0 +1,4 @@
+local.toml
+out/
+.cache/
+firmware/tb522fuPkg/

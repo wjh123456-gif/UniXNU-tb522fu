@@ -1,0 +1,5 @@
+# Local source overrides (copy to local.toml, which is git-ignored).
+# [[source]]
+# kind = "soc"
+# name = "sm8750"
+# local = "../refs/UniXNU-sm8750-common"

@@ -1,0 +1,80 @@
+"schema_version" = 2
+
+# UniXNU device repository for the Lenovo Legion Y900 13 (TB522FU, SM8750P / Snapdragon 8 Elite).
+#
+# STATUS: bring-up skeleton. Nothing here has been built or booted on TB522FU yet.
+#  - SoC layer (SM8750) is shared with UniXNU-sm8750-common.
+#  - Board-level UEFI firmware (Mu-Silicium port for TB522FU) does NOT exist yet; it is the gate for booting.
+#  - Values marked TODO are placeholders from the Xiaomi Pad 8 Pro (piano, SM8750) reference and must be
+#    replaced with TB522FU facts measured from the device (live /proc/device-tree via root/TWRP, stock DTBO).
+
+["board"]
+"name" = "tb522fu"
+"soc" = "SM8750"
+"description" = "Lenovo Legion Y900 13 (TB522FU)"
+"kit" = "tb522fu"
+"soc_source" = "sm8750"
+"os_profile" = "macos-27.3-26C5035r"
+
+["kernel"]
+"defconfig" = "tb522fu_defconfig"
+"config_fragments" = ["arch:configs/common.config", "soc:configs/sm8750.config", "os:configs/macos.config"]
+"patch_series" = ["arch:patches/xnu/series", "soc:patches/xnu/series", "os:patches/xnu/series", "device:patches/xnu/series"]
+"archives" = ["build-corecrypto-14.py", "build-corecrypto-14.py --namespace", "component:ArmDTPlatform", "component:ArmCpu", "build-libpthread-kernel.py", "component:RamBlock", "component:AppleKeyStoreState", "component:SoftwareAES"]
+
+["firmware"]
+# TODO(gate): no TB522FU UEFI package exists yet. Modeled on pianoPkg; to be created as tb522fuPkg
+# (Mu-Silicium platform package) once the TB522FU stock boot chain (XBL/ABL handoff, memory map, panel) is mapped.
+"config" = "tb522fu"
+"dsc" = "Platforms/Lenovo/tb522fuPkg/tb522fu.dsc"
+"fd" = "Build/tb522fuPkg/{target}_CLANGPDB/FV/SILICIUM_UEFI.fd"
+"submodules" = ["Common/Mu", "Common/Mu_OEM_Sample", "Silicium-ACPI", "Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl"]
+"patches" = ["Resources/MuPatches/AsmMacroLib.patch", "Resources/MuPatches/Auth-Service.patch", "Resources/MuPatches/Boot-Manager.patch", "Resources/MuPatches/Timer.patch", "Resources/MuPatches/Usb-Bus.patch"]
+"packages" = ["{uefi}", "{uefi}/Platforms/Lenovo", "{tree}/package", "{tree}/drivers/DarwinBoot", "{edk2}", "{uefi}/Common/Mu", "{uefi}/Common/Mu_OEM_Sample", "{uefi}/Silicon/Qualcomm", "{uefi}/Silicon/Silicium", "{uefi}/Silicium-ACPI", "{uefi}/Silicium-ACPI/Platforms/Lenovo", "{uefi}/Silicium-ACPI/Silicon/Qualcomm"]
+
+["firmware"."defines"]
+"ENABLE_SECUREBOOT" = "0"
+"MEMORY_PROTECTION" = "TRUE"
+"SHIP_MODE" = "FALSE"
+"DEVICE_MODEL" = "tb522fu"
+"UNIXNU" = "1"
+"BUILDID_STRING" = "tb522fu-bringup"
+
+["payload"]
+"volume" = "TB522FUESP"
+"size_mib" = 160
+"loader" = "firmware"
+"title" = "macOS (native, EL1)"
+"timeout" = 10
+"panic_screen" = false
+# Hole-free 9 GiB window of the 12 GiB SKU, measured from the live TB522FU DT (0x8c0000000..0xb00000000).
+"dram_size" = "0x240000000"
+"kernel_args" = ["-v", "serial=0", "debug=0x14e", "cpus=1", "kt_fixed_zones=240", "-no_slto_panic", "offline-legacy-gop=1", "disable-watchdogd=1", "timebase-hz=24000000"]
+
+[payload.runtime]
+"enabled" = false
+
+["payload"."adt"]
+"chip_id" = "8011"
+"unique_chip_id" = "required"
+"packed_data_ramdisk" = true
+# Same window less the kernel's 2 MiB block offset (piano convention).
+"owned_memory_size" = "0x23fe00000"
+
+["device_tree"]
+"source" = "device:dts/tb522fu.dts"
+"include_dirs" = ["soc:dts"]
+
+["components"]
+"include" = ["ArmDTPlatform", "ArmCpu", "XnuPrelink", "DarwinBoot", "RamBlock", "GopFramebuffer", "AppleKeyStoreState", "SoftwareAES"]
+
+["adt"]
+
+["adt"."chosen"."u32"]
+"kernel-ctrr-to-be-enabled" = 0
+"display-scale" = 2
+"display-rotation" = 0
+
+["adt"."defaults"."u32"]
+"sleep-disabled" = 1
+"vmm-present" = 1

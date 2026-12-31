@@ -1,0 +1,65 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Lenovo Legion Y900 13 (TB522FU, SM8750P): hardware description the ADT is generated from.
+//
+// Facts measured on TB522FU 2026-12-30 from the live device tree (TWRP root, /sys/firmware/fdt,
+// full dump in facts/tb522fu/tb522fu-live.dts):
+//   - SoC: SM8750P (soc_id 639), Adreno 830 v2, 8 Oryon cores: 6x (MPIDR 0x0..0x500) + 2x (0x10000, 0x10100)
+//   - RAM 12 GiB SKU: DDR regions 0x80000000+2 GiB, 0x880000000+4 GiB, 0x980000000+6 GiB;
+//     the hole-free window used for the kernel is 0x8c0000000..0xb00000000 (9 GiB)
+//   - reserved-memory (live DT): splash 0xfc800000+0x2b00000, gunyah 0x80000000+0x1200000,
+//     cmd-db 0x81c60000+0x20000, smem 0x81d00000+0x200000
+//   - Display: panel cmdline "qcom,mdss_dsi_panel_mojito_boe_nt36536e_38_dvt2", DSI-1 + DP-1
+//   - Touch: novatek@0 "novatek,NVT-ts-spi" (pen support), 25600x38400 units
+//   - Storage: UFS 4.1 MT256GBGBB2U41, 256 GB SKU, Virtual A/B slot _a
+/dts-v1/;
+/include/ "sm8750.dtsi"
+
+/ {
+    model = "Lenovo Legion Y900 13 (TB522FU)";
+    compatible = "lenovo,tb522fu", "qcom,sm8750";
+
+    // Hole-free window of the 12 GiB SKU (ddr-regions region1 tail + region2).
+    memory@8c0000000 {
+        device_type = "memory";
+        reg = <0x8 0xc0000000 0x2 0x40000000>;
+    };
+
+    reserved-memory {
+        #address-cells = <2>;
+        #size-cells = <2>;
+        ranges;
+        // ABL splash framebuffer (3840x2560 x 4 bytes), live DT splash_region.
+        splash_region: framebuffer@fc800000 {
+            label = "cont_splash_region";
+            reg = <0x0 0xfc800000 0x0 0x2b00000>;
+            no-map;
+        };
+        // Gunyah carve-out at EL2, live DT gunyah_hyp_region@80000000.
+        gunyah_hyp: gunyah-hyp@80000000 {
+            reg = <0x0 0x80000000 0x0 0x1200000>;
+            no-map;
+        };
+        // live DT aop_cmd_db_region@81c60000.
+        aop_cmd_db_mem: cmd-db@81c60000 {
+            compatible = "qcom,cmd-db";
+            reg = <0x0 0x81c60000 0x0 0x20000>;
+            no-map;
+        };
+        // live DT smem_region@81d00000.
+        smem_mem: smem@81d00000 {
+            compatible = "qcom,smem";
+            reg = <0x0 0x81d00000 0x0 0x200000>;
+            no-map;
+        };
+    };
+};
+
+// Six Oryon E cores (MPIDR 0x0..0x500) and two P cores (0x10000, 0x10100), live DT /cpus.
+&cpu0 { unixnu,cluster-type = "E"; status = "okay"; };
+&cpu1 { unixnu,cluster-type = "E"; status = "okay"; };
+&cpu2 { unixnu,cluster-type = "E"; status = "okay"; };
+&cpu3 { unixnu,cluster-type = "E"; status = "okay"; };
+&cpu4 { unixnu,cluster-type = "E"; status = "okay"; };
+&cpu5 { unixnu,cluster-type = "E"; status = "okay"; };
+&cpu6 { unixnu,cluster-type = "P"; status = "okay"; };
+&cpu7 { unixnu,cluster-type = "P"; status = "okay"; };
