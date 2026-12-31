@@ -1,1 +1,2 @@
-# TB522FU device-specific XNU patch series (none yet).
+# Board patch paths, one per line in application order.
+tb522fu-smp.patch

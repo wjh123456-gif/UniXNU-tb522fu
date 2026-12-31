@@ -1,0 +1,4 @@
+# Only the PMGR hook from the pinned SM8750 series is still needed:
+# sm8750-smp.patch conflicts with the current arm64 Aff2 profile patch
+# (arm64-aff2-mpidr-and-16cpus.patch); tb522fu-smp.patch carries the SM8750 delta.
+arch:../../../patches/xnu/sheng-platform-power.patch
