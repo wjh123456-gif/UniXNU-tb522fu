@@ -1,3 +1,4 @@
 # Board patch paths, one per line in application order.
 tb522fu-smp.patch
 tb522fu-link-stubs.patch
+tb522fu-stack-shift.patch
