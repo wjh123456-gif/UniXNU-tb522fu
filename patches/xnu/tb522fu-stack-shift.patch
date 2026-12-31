@@ -1,7 +1,7 @@
 diff --git a/osfmk/kern/stack.c b/osfmk/kern/stack.c
 --- a/osfmk/kern/stack.c
 +++ b/osfmk/kern/stack.c
-@@ -154,6 +154,11 @@ roundup_pow2(vm_offset_t size)
+@@ -154,6 +154,12 @@ roundup_pow2(vm_offset_t size)
  static vm_offset_t stack_alloc_internal(void);
  static void stack_free_stack(vm_offset_t);
  
@@ -14,7 +14,7 @@ diff --git a/osfmk/kern/stack.c b/osfmk/kern/stack.c
  static void
  stack_init(void)
  {
-@@ -173,8 +178,9 @@ stack_init(void)
+@@ -173,8 +179,9 @@ stack_init(void)
  		    (void *) kernel_stack_size, PAGE_SIZE);
  	}
  
