@@ -7,28 +7,29 @@ diff --git a/osfmk/arm64/machine_routines.c b/osfmk/arm64/machine_routines.c
  #endif /* DEVELOPMENT || DEBUG || CONFIG_DTRACE || CONFIG_CSR_FROM_DT */
 +
 +/*
-+ * Bring-up link stubs: ArmCpu and the macOS profile patches reference board
-+ * hooks and owner-root globals that only exist when the display, power and
-+ * verified-root kits are selected. Weak defaults keep the kernel link
-+ * complete; a selected kit's strong definition overrides them.
++ * Bring-up board hooks: ArmCpu and the macOS profile patches reference
++ * board hooks and owner-root globals that only exist when the display,
++ * power and verified-root kits are selected. Strong inert definitions
++ * keep the kernel link complete: ld64 turns a weak_import reference to a
++ * weak definition into a chained-fixup import, which XnuPrelink refuses.
 + */
-+__attribute__((weak)) void (*arm64_platform_sleep_hook)(boolean_t) = 0;
-+__attribute__((weak)) boolean_t (*arm64_platform_idle_enter_hook)(cpu_id_t, boolean_t, boolean_t (*)(void)) = 0;
-+__attribute__((weak)) void (*arm64_platform_idle_resume_hook)(cpu_id_t) = 0;
-+__attribute__((weak)) volatile uint32_t native_legacy_panel_off = 0;
-+__attribute__((weak)) volatile uint32_t native_external_display_active = 0;
-+__attribute__((weak)) volatile uint32_t sheng_system_sleeping = 0;
++void (*arm64_platform_sleep_hook)(boolean_t) = 0;
++boolean_t (*arm64_platform_idle_enter_hook)(cpu_id_t, boolean_t, boolean_t (*)(void)) = 0;
++void (*arm64_platform_idle_resume_hook)(cpu_id_t) = 0;
++volatile uint32_t native_legacy_panel_off = 0;
++volatile uint32_t native_external_display_active = 0;
++volatile uint32_t sheng_system_sleeping = 0;
 +bool sheng_sched_has_active_gpu_render(void) { return false; }
-+__attribute__((weak)) volatile int native_owner_root_accepted = 0;
-+__attribute__((weak)) volatile dev_t native_owner_root_mount_device = (dev_t)-1;
-+__attribute__((weak)) volatile int native_gpu_addon_stage = 0;
-+__attribute__((weak)) void native_exit_trace(int pid, const char *name, int status)
++volatile int native_owner_root_accepted = 0;
++volatile dev_t native_owner_root_mount_device = (dev_t)-1;
++volatile int native_gpu_addon_stage = 0;
++void native_exit_trace(int pid, const char *name, int status)
 +{
 +	(void)pid;
 +	(void)name;
 +	(void)status;
 +}
-+__attribute__((weak)) int native_ram_block_gpu_addon(const uint8_t **data, uint64_t *size)
++int native_ram_block_gpu_addon(const uint8_t **data, uint64_t *size)
 +{
 +	(void)data;
 +	(void)size;
