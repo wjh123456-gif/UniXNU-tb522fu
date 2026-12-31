@@ -1,7 +1,8 @@
 # piano, macOS 27.3 line (UniXNU core + UniXNU-sm8750-common + this repository). Not built in slice 1: the running native
 # candidate is the k27 kernel (tooling/k27/), whose options are the equivalents named on the right.
 CONFIG_XNU_BUILD_ARCHIVES=y
-CONFIG_XNU_CRYPTO_BOOTSTRAP="source"
+CONFIG_XNU_CRYPTO_BOOTSTRAP="prelinked"
+CONFIG_XNU_NATIVE_AES=y
 # k27: -DXNU_DT_PANIC_REGION=1 (pe_init.o): the BCM2837 panic buffer address is not mapped on SM8750
 CONFIG_XNU_DT_PANIC_REGION=y
 CONFIG_XNU_ARMVIRT_PLATFORM=n
