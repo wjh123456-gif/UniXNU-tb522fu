@@ -42,7 +42,7 @@
 
 ["payload"]
 "volume" = "TB522FUESP"
-"size_mib" = 160
+"size_mib" = 256
 "loader" = "firmware"
 "title" = "macOS (native, EL1)"
 "timeout" = 10
@@ -52,10 +52,20 @@
 "kernel_args" = ["-v", "serial=0", "debug=0x14e", "cpus=1", "kt_fixed_zones=240", "-no_slto_panic", "offline-legacy-gop=1", "disable-watchdogd=1", "timebase-hz=24000000"]
 
 [payload.runtime]
-"enabled" = false
+# UniXNU's IPSW runtime builder: owner trust bundle, first-install Data seed
+# (macOS userland) and the optional GPU addon, built from the macOS IPSW.
+"tool" = "scripts/build-boot-runtime.py"
+"target" = "macos27"
+"build" = "26C5035r"
+"gpu_backend" = "native"
+"gpu_addon" = false
+"data_gib" = 64
+"data_seed_tool" = "scripts/make-macos-data-seed.py"
+"skip_setup" = true
+"trust_components" = ["StaticTrustCache", "Cryptex1,SystemTrustCache", "Cryptex1,AppTrustCache"]
 
 ["payload"."adt"]
-"chip_id" = "8011"
+"chip_id" = "6050"
 "unique_chip_id" = "required"
 "packed_data_ramdisk" = true
 # Same window less the kernel's 2 MiB block offset (piano convention).
