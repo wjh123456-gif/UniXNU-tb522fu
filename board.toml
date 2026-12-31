@@ -71,6 +71,15 @@
 # Same window less the kernel's 2 MiB block offset (piano convention).
 "owned_memory_size" = "0x23fe00000"
 
+["bootimg"]
+# Android boot image v4: BootShim + UEFI FD as the kernel, the UniXNU payload
+# (UNXNFAT1, uefi-chunks) as the ramdisk. No appended DTB: ABL hands over its
+# own device tree, as with the bring-up images built by build_uefi.py.
+["bootimg"."image"]
+"header_version" = 4
+"append_dtb" = false
+"ramdisk_compression" = "uefi-chunks"
+
 ["device_tree"]
 "source" = "device:dts/tb522fu.dts"
 "include_dirs" = ["soc:dts"]
