@@ -71,6 +71,11 @@
 # Same window less the kernel's 2 MiB block offset (piano convention).
 "owned_memory_size" = "0x23fe00000"
 
+["package"."defconfig"]
+# The macOS profile uses its own defconfig (same flags) so the work directory is
+# out/tb522fu/macos-27.3-26C5035r/tb522fu_macos, the path the packaging workflow reads.
+"macos-27.3-26C5035r" = "tb522fu_macos_defconfig"
+
 ["bootimg"]
 # Android boot image v4: BootShim + UEFI FD as the kernel, the UniXNU payload
 # (UNXNFAT1, uefi-chunks) as the ramdisk. No appended DTB: ABL hands over its
