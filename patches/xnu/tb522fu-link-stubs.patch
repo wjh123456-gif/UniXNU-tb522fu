@@ -1,7 +1,7 @@
 diff --git a/osfmk/arm64/machine_routines.c b/osfmk/arm64/machine_routines.c
 --- a/osfmk/arm64/machine_routines.c
 +++ b/osfmk/arm64/machine_routines.c
-@@ -3407,3 +3407,33 @@ ml_unsafe_kernel_text(void)
+@@ -3407,3 +3407,27 @@ ml_unsafe_kernel_text(void)
  	return false;
  }
  #endif /* DEVELOPMENT || DEBUG || CONFIG_DTRACE || CONFIG_CSR_FROM_DT */
@@ -12,6 +12,9 @@ diff --git a/osfmk/arm64/machine_routines.c b/osfmk/arm64/machine_routines.c
 + * power and verified-root kits are selected. Strong inert definitions
 + * keep the kernel link complete: ld64 turns a weak_import reference to a
 + * weak definition into a chained-fixup import, which XnuPrelink refuses.
++ * native_owner_root_accepted / native_owner_root_mount_device come from
++ * bsd_init.c (XNU_OWNER_ROOT_AUDIT), native_gpu_addon_stage from
++ * kern_exec.c and native_ram_block_gpu_addon from NativeRamBlock.
 + */
 +void (*arm64_platform_sleep_hook)(boolean_t) = 0;
 +boolean_t (*arm64_platform_idle_enter_hook)(cpu_id_t, boolean_t, boolean_t (*)(void)) = 0;
@@ -20,18 +23,9 @@ diff --git a/osfmk/arm64/machine_routines.c b/osfmk/arm64/machine_routines.c
 +volatile uint32_t native_external_display_active = 0;
 +volatile uint32_t sheng_system_sleeping = 0;
 +bool sheng_sched_has_active_gpu_render(void) { return false; }
-+volatile int native_owner_root_accepted = 0;
-+volatile dev_t native_owner_root_mount_device = (dev_t)-1;
-+volatile int native_gpu_addon_stage = 0;
 +void native_exit_trace(int pid, const char *name, int status)
 +{
 +	(void)pid;
 +	(void)name;
 +	(void)status;
-+}
-+int native_ram_block_gpu_addon(const uint8_t **data, uint64_t *size)
-+{
-+	(void)data;
-+	(void)size;
-+	return 0;
 +}
