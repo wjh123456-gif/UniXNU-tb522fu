@@ -20,7 +20,7 @@
 "defconfig" = "tb522fu_defconfig"
 "config_fragments" = ["arch:configs/common.config", "soc:configs/sm8750.config", "os:configs/macos.config"]
 "patch_series" = ["arch:patches/xnu/series", "device:patches/xnu/soc-series", "os:patches/xnu/series", "device:patches/xnu/series"]
-"archives" = ["build-corecrypto-14.py", "build-corecrypto-14.py --namespace", "component:ArmDTPlatform", "component:ArmCpu", "build-libpthread-kernel.py", "component:RamBlock", "component:AppleKeyStoreState", "component:SoftwareAES", "component:GopFramebuffer"]
+"archives" = ["build-corecrypto-14.py", "build-corecrypto-14.py --namespace", "component:ArmDTPlatform", "component:ArmCpu", "component:SoftwareAES", "build-software-aes-bindings.py", "component:ShengUfs", "component:VirtioMmioBlock", "component:RamBlock", "build-virtio-mmio-bindings.py --component RamBlock --directory build/ram-block", "build-virtio-mmio-bindings.py --component VirtioMmioBlock", "build-libpthread-kernel.py", "component:AppleKeyStoreState", "component:GopFramebuffer"]
 
 ["firmware"]
 # TODO(gate): no TB522FU UEFI package exists yet. Modeled on pianoPkg; to be created as tb522fuPkg
@@ -49,7 +49,7 @@
 "panic_screen" = false
 # Hole-free 9 GiB window of the 12 GiB SKU, measured from the live TB522FU DT (0x8c0000000..0xb00000000).
 "dram_size" = "0x240000000"
-"kernel_args" = ["-v", "serial=0", "debug=0x14e", "cpus=1", "kt_fixed_zones=240", "-no_slto_panic", "offline-legacy-gop=1", "disable-watchdogd=1", "timebase-hz=24000000", "use_contiguous_hint=0"]
+"kernel_args" = ["-v", "serial=0", "debug=0x14e", "cpus=1", "kt_fixed_zones=240", "-no_slto_panic", "offline-legacy-gop=1", "disable-watchdogd=1", "timebase-hz=24000000", "use_contiguous_hint=0", "native-source-storage=1", "native-ufs-root=1"]
 
 [payload.runtime]
 # UniXNU's IPSW runtime builder: owner trust bundle, first-install Data seed
@@ -94,7 +94,7 @@
 "include_dirs" = ["soc:dts"]
 
 ["components"]
-"include" = ["ArmDTPlatform", "ArmCpu", "XnuPrelink", "DarwinBoot", "RamBlock", "GopFramebuffer", "AppleKeyStoreState", "SoftwareAES"]
+"include" = ["ArmDTPlatform", "ArmCpu", "ShengUfs", "VirtioMmioBlock", "VerifiedRoot", "XnuPrelink", "DarwinBoot", "RamBlock", "GopFramebuffer", "AppleKeyStoreState", "SoftwareAES"]
 
 ["adt"]
 

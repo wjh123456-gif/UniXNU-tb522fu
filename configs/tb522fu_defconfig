@@ -1,9 +1,6 @@
-# piano, macOS 27.3 line (UniXNU core + UniXNU-sm8750-common + this repository). Not built in slice 1: the running native
-# candidate is the k27 kernel (tooling/k27/), whose options are the equivalents named on the right.
+# piano, macOS 27.3 line (UniXNU core + UniXNU-sm8750-common + this repository).
 CONFIG_XNU_BUILD_ARCHIVES=y
 CONFIG_XNU_CRYPTO_BOOTSTRAP="source"
-# bring-up: NATIVE_AES needs the board SoftwareAES ABI builder (IOAESAccelerator bindings)
-# bring-up: CONFIG_XNU_NATIVE_AES=y
 # k27: -DXNU_DT_PANIC_REGION=1 (pe_init.o): the BCM2837 panic buffer address is not mapped on SM8750
 CONFIG_XNU_DT_PANIC_REGION=y
 CONFIG_XNU_ARMVIRT_PLATFORM=n
@@ -14,14 +11,20 @@ CONFIG_XNU_NATIVE_ARCH_TIMER=y
 # k27: -DXNU_NATIVE_PAN=1; SM8750 copyio must clear PAN around user accesses (OnePlus 13T port)
 CONFIG_XNU_NATIVE_PAN=y
 CONFIG_XNU_KERNEL_CHAINED_FIXUPS=y
-# SystemOS cryptex, boot manifest and the writable Data volume from the Data seed's RAM disk (k27: XNU_OWNER_*).
-# bring-up: CONFIG_XNU_NATIVE_RAM_BLOCK=y
-# bring-up: CONFIG_XNU_OWNER_CACHE_MOUNT=y
-# bring-up: CONFIG_XNU_OWNER_CACHE_STARTUP=y
-# bring-up: CONFIG_XNU_OWNER_BOOT_MANIFEST=y
-# bring-up: CONFIG_XNU_OWNER_DATA_MOUNT=y
-CONFIG_XNU_OWNER_DATA_VOLUME_UUID="00000000-0000-0000-0000-000000000000"
-# bring-up: CONFIG_XNU_OWNER_UNION_SYSTEMOS=y
+# Source storage: owner-verified UFS windows from the source storage archive authorize the mounted root.
+CONFIG_XNU_SOURCE_STORAGE=y
+CONFIG_XNU_SOURCE_STORAGE_TABLES="userdata"
+CONFIG_XNU_EXTRA_LD_ARCHIVES="-Wl,-force_load,{tree}/build/sheng-source-storage/libShengSourceStorage.a"
+CONFIG_XNU_OWNER_ROOT_AUDIT=y
+CONFIG_XNU_OWNER_ROOT_TRUST=y
+# SystemOS cryptex, boot manifest and the writable Data volume from the Data seed's RAM disk.
+CONFIG_XNU_NATIVE_RAM_BLOCK=y
+CONFIG_XNU_OWNER_CACHE_MOUNT=y
+CONFIG_XNU_OWNER_CACHE_STARTUP=y
+CONFIG_XNU_OWNER_BOOT_MANIFEST=y
+CONFIG_XNU_OWNER_DATA_MOUNT=y
+CONFIG_XNU_OWNER_UNION_SYSTEMOS=y
+CONFIG_XNU_OWNER_DATA_VOLUME_UUID="AE1A597B-9B9C-46B2-A426-C7CBB0716B99"
 # bring-up: legacy display archive (NativeLegacyDisplay) needs a board ABI builder
 # bring-up: CONFIG_XNU_NATIVE_LEGACY_DISPLAY=y
 # No GPU before docs/drivers/gpu.md's milestones.
