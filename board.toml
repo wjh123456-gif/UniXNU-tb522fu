@@ -93,6 +93,15 @@
 "source" = "device:dts/tb522fu.dts"
 "include_dirs" = ["soc:dts"]
 
+["userdata"]
+# Planned `unixnu` partition on LUN 0: created from the tail of the Android userdata
+# partition by scripts/dual_sys/partition.py (F2FS shrunk online, HyperOS kept).
+# The dry-run only needs the capacity (32 GiB = 8,388,608 4 KiB LBAs); update
+# first_lba/last_lba from the created GPT entry before flashing userdata-root.img.
+"first_lba" = 0
+"last_lba" = 8388607
+"lba_bytes" = 4096
+
 ["components"]
 "include" = ["ArmDTPlatform", "ArmCpu", "ShengUfs", "VirtioMmioBlock", "VerifiedRoot", "XnuPrelink", "DarwinBoot", "RamBlock", "GopFramebuffer", "AppleKeyStoreState", "SoftwareAES"]
 
