@@ -20,7 +20,7 @@
 "defconfig" = "tb522fu_defconfig"
 "config_fragments" = ["arch:configs/common.config", "soc:configs/sm8750.config", "os:configs/macos.config"]
 "patch_series" = ["arch:patches/xnu/series", "device:patches/xnu/soc-series", "os:patches/xnu/series", "device:patches/xnu/series"]
-"archives" = ["build-corecrypto-14.py", "build-corecrypto-14.py --namespace", "component:ArmDTPlatform", "component:ArmCpu", "component:SoftwareAES", "build-software-aes-bindings.py", "component:ShengUfs", "component:VirtioMmioBlock", "component:RamBlock", "build-virtio-mmio-bindings.py --component RamBlock --directory build/ram-block", "build-virtio-mmio-bindings.py --component VirtioMmioBlock", "build-libpthread-kernel.py", "component:AppleKeyStoreState", "component:GopFramebuffer"]
+"archives" = ["build-corecrypto-14.py", "build-corecrypto-14.py --namespace", "component:ArmDTPlatform", "component:ArmCpu", "component:SoftwareAES", "build-software-aes-bindings.py", "component:ShengUfs", "component:VirtioMmioBlock", "component:RamBlock", "build-libpthread-kernel.py", "component:AppleKeyStoreState", "component:GopFramebuffer"]
 
 ["firmware"]
 # TODO(gate): no TB522FU UEFI package exists yet. Modeled on pianoPkg; to be created as tb522fuPkg
