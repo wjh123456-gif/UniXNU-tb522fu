@@ -49,7 +49,7 @@
 "panic_screen" = false
 # Hole-free 9 GiB window of the 12 GiB SKU, measured from the live TB522FU DT (0x8c0000000..0xb00000000).
 "dram_size" = "0x240000000"
-"kernel_args" = ["-v", "serial=0", "debug=0x14e", "cpus=1", "kt_fixed_zones=240", "-no_slto_panic", "offline-legacy-gop=1", "disable-watchdogd=1", "timebase-hz=24000000"]
+"kernel_args" = ["-v", "serial=0", "debug=0x14e", "cpus=1", "kt_fixed_zones=240", "-no_slto_panic", "offline-legacy-gop=1", "disable-watchdogd=1", "timebase-hz=24000000", "use_contiguous_hint=0"]
 
 [payload.runtime]
 # UniXNU's IPSW runtime builder: owner trust bundle, first-install Data seed
@@ -84,6 +84,10 @@
 "header_version" = 4
 "append_dtb" = false
 "ramdisk_compression" = "uefi-chunks"
+# This ABL sets /chosen/linux,initrd-start/end to the vendor_boot ramdisk, not
+# the boot image ramdisk; carry the payload after BootShim+FD inside the kernel
+# instead (BootShim writes the UNXNRDK1 mailbox at 0xA70FF000 for UniXNURamDiskDxe).
+"embed_ramdisk_in_kernel" = true
 
 ["device_tree"]
 "source" = "device:dts/tb522fu.dts"
