@@ -307,14 +307,31 @@ jobs:
           fi
           scripts/package.sh "${args[@]}"
 
-      - name: userdata dry run
+      - name: userdata root image
         if: inputs.os == 'macos'
-        working-directory: UniXNU
         env:
           GITHUB_TOKEN: ${{ github.token }}
           UNIXNU_UNIQUE_CHIP_ID: ${{ steps.seed-key.outputs.seed }}
+          WORK_DIR: ${{ steps.refs.outputs.work_dir }}
         run: |
-          python3 unixnu build userdata --os macos-27 --device ../device --dry-run
+          df -h .
+          (cd UniXNU && python3 ../device/scripts/make-vroot-tables.py --device ../device --os macos-27)
+          mkdir -p artifacts
+          cp "$WORK_DIR/userdata/userdata-root.json" artifacts/
+          zstd -T0 -3 --sparse "$WORK_DIR/userdata/userdata-root.img" -o artifacts/userdata-root.img.zst
+          sha256sum "$WORK_DIR/userdata/userdata-root.img" artifacts/userdata-root.img.zst
+          ls -l artifacts/
+
+      - name: userdata artifact
+        if: inputs.os == 'macos'
+        uses: actions/upload-artifact@v4
+        with:
+          name: userdata-${{ inputs.os }}-${{ steps.refs.outputs.effective_page }}
+          retention-days: 2
+          compression-level: 0
+          path: |
+            artifacts/userdata-root.img.zst
+            artifacts/userdata-root.json
 
       - uses: actions/cache/save@v4
         if: always() && steps.refs.outputs.uses_seed == 'true' && steps.data-cache.outputs.cache-hit != 'true' && hashFiles(format('{0}/runtime/data.dbr', steps.refs.outputs.work_dir)) != ''

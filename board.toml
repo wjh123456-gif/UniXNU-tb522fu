@@ -43,6 +43,9 @@
 ["payload"]
 "volume" = "TB522FUESP"
 "size_mib" = 256
+# Header-only signed root policies (scripts/policies/macos-27.3-26C5035r) built by build-sheng-source-storage.py;
+# the block hash tables (OS.vroot/SystemOS.vroot/App.vroot) live in the unixnu userdata image.
+"root_policies" = "{tree}/build/sheng-source-storage/root-policies.bin"
 "loader" = "firmware"
 "title" = "macOS (native, EL1)"
 "timeout" = 10
@@ -94,12 +97,12 @@
 "include_dirs" = ["soc:dts"]
 
 ["userdata"]
-# Planned `unixnu` partition on LUN 0: created from the tail of the Android userdata
+# The `unixnu` partition on LUN 0, created from the tail of the Android userdata
 # partition by scripts/dual_sys/partition.py (F2FS shrunk online, HyperOS kept).
-# The dry-run only needs the capacity (32 GiB = 8,388,608 4 KiB LBAs); update
-# first_lba/last_lba from the created GPT entry before flashing userdata-root.img.
-"first_lba" = 0
-"last_lba" = 8388607
+# GPT entry 17 on the device after the 80 GiB split (verified with partition.py verify):
+#   unixnu  LBA 40419072..61390591  (80.000 GiB, 4096-byte LBAs)
+"first_lba" = 40419072
+"last_lba" = 61390591
 "lba_bytes" = 4096
 
 ["components"]
